@@ -209,6 +209,7 @@ select.finput{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg wid
         <div class="forgot"><a href="#" onclick="resetWw(event)">Wachtwoord vergeten?</a></div>
       </div>
       <button class="btn-main" id="btn-login" onclick="login()">Inloggen</button>
+      <button class="back" type="button" id="btn-login-resend" onclick="verstuurBevestigingOpnieuw(true)">Bevestigingsmail opnieuw aanvragen</button>
     </div>
 
     <!-- REGISTREREN -->
@@ -331,12 +332,20 @@ function toonHerstel(){
 sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY') toonHerstel();});
 sb.auth.getSession().then(async({data:{session},error})=>{
   if(error) throw error;
-  if(recoveryMode){toonHerstel();if(!session) toonMsg('Deze herstel-link is verlopen. Vraag een nieuwe link aan via Inloggen.');}
+  if(recoveryMode){
+    if(session) toonHerstel();
+    else {toonLogin();toonMsg('Deze herstel-link is verlopen. Vul je e-mailadres in en kies Wachtwoord vergeten voor een nieuwe link.');}
+  }
   else await redirectNaJuisteBestemming(session);
 }).catch(()=>toonMsg('Je sessie kon niet worden gecontroleerd. Herlaad de pagina.'));
 
 // ── TABS ──
 function toonLogin() {
+  recoveryMode=false;
+  history.replaceState(null,'',location.pathname);
+  document.getElementById('login-tabs').style.display='';
+  document.getElementById('sectie-herstel').classList.remove('visible');
+  document.getElementById('reg-succes').style.display='none';
   document.getElementById('tab-login').setAttribute('aria-pressed', 'true');
   document.getElementById('tab-reg').setAttribute('aria-pressed', 'false');
   document.getElementById('sectie-login').classList.add('visible');
@@ -480,16 +489,19 @@ async function registreer() {
   }
 }
 
-async function verstuurBevestigingOpnieuw(){
-  const btn=document.getElementById('btn-resend');if(btn.disabled)return;
-  setLaden('btn-resend',true,'Bevestigingsmail opnieuw sturen');
+async function verstuurBevestigingOpnieuw(vanLogin=false){
+  const email=vanLogin?document.getElementById('l-email').value.trim():document.getElementById('reg-succes-email').textContent;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toonMsg('Vul eerst een geldig e-mailadres in.');
+  const id=vanLogin?'btn-login-resend':'btn-resend';
+  const label=vanLogin?'Bevestigingsmail opnieuw aanvragen':'Bevestigingsmail opnieuw sturen';
+  const btn=document.getElementById(id);if(btn.disabled)return;
+  setLaden(id,true,label);
   try{
-    const email=document.getElementById('reg-succes-email').textContent;
     const {error}=await sb.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://kronr.nl/login/',captchaToken:await kronrCaptcha()}});
     if(error)throw error;
     toonMsg('Bevestigingsmail opnieuw aangevraagd. Kijk ook in je spammap.','ok');
   }catch{toonMsg('Mail nog niet verstuurd. Wacht een minuut en probeer opnieuw.');}
-  finally{setLaden('btn-resend',false,'Bevestigingsmail opnieuw sturen');}
+  finally{setLaden(id,false,label);}
 }
 
 // ── WACHTWOORD RESET ──
