@@ -720,6 +720,13 @@ async function init(){
       mQuery=mQuery.eq('locatie_id',HUIDIGE_BOEK_LOCATIE_ID);
     }
     const[dRes,mRes,rRes,vRes]=await Promise.all([dQuery.order('naam'), mQuery.order('naam'), rQuery.order('naam'), sb.from('dienst_varianten').select('*').eq('salon_id',SALON_ID).eq('actief',true).order('volgorde')]);
+    if ([dRes,mRes,rRes,vRes].some(result => result.error)) {
+      document.getElementById('dienst-grid').innerHTML='<div role="alert" style="grid-column:1/-1;padding:32px;text-align:center;">De behandelingen konden niet worden geladen. Herlaad de pagina of neem contact op met de salon.</div>';
+      window.ALLE_DIENSTEN=[];
+      window.BOEKEN_MEDEWERKERS=[];
+      window.BOEKEN_RUIMTES=[];
+      return;
+    }
     window.BOEKEN_RUIMTES=rRes.data||[];
 
     const diensten=dRes.data||[];
