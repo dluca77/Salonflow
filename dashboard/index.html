@@ -417,14 +417,14 @@ function toonTrialBanner(){
 
 async function loadData(){
   const todayKey=dk(new Date());
-  const ws=new Date();ws.setDate(ws.getDate()-ws.getDay()+1);ws.setHours(0,0,0,0);
+  const ws=new Date();ws.setDate(ws.getDate()-((ws.getDay()+6)%7));ws.setHours(0,0,0,0);
   const we=new Date(ws);we.setDate(ws.getDate()+7);
 
   // Laad alles parallel
   const maandStart=new Date();maandStart.setDate(1);maandStart.setHours(0,0,0,0);
   const zevenDagenGeleden=new Date();zevenDagenGeleden.setDate(zevenDagenGeleden.getDate()-7);
   const[aR,mR,kR,kNieuwR,boeR,betR]=await Promise.all([
-    metLocatie(sb.from('afspraken').select('*,medewerkers(naam),diensten(naam,prijs)').eq('salon_id',SALON_ID)).gte('datum_tijd',ws.toISOString()).lte('datum_tijd',we.toISOString()).order('datum_tijd'),
+    metLocatie(sb.from('afspraken').select('*,medewerkers(naam),diensten(naam,prijs)').eq('salon_id',SALON_ID)).gte('datum_tijd',ws.toISOString()).lt('datum_tijd',we.toISOString()).order('datum_tijd'),
     kronrTeamOverzicht(),
     sb.from('klanten').select('id',{count:'exact',head:true}).eq('salon_id',SALON_ID),
     sb.from('klanten').select('id',{count:'exact',head:true}).eq('salon_id',SALON_ID).gte('created_at',maandStart.toISOString()),
@@ -432,9 +432,9 @@ async function loadData(){
     metLocatie(sb.from('betalingen').select('afspraak_id').eq('salon_id',SALON_ID).not('afspraak_id','is',null))
   ]);
 
-  const all=aR.data||[],meds=mR.data||[];
-  const vandaag=all.filter(a=>a.datum_tijd.startsWith(todayKey));
-  const omzet=vandaag.reduce((s,a)=>s+(a.diensten?.prijs||0),0);
+  const all=(aR.data||[]).filter(a=>!['geannuleerd','verplaatst'].includes(a.status) && a.type!=='bloktijd'),meds=(mR.data||[]).filter(m=>m.actief!==false);
+  const vandaag=all.filter(a=>dk(new Date(a.datum_tijd))===todayKey);
+  const omzet=vandaag.filter(a=>a.status!=='no-show').reduce((s,a)=>s+(a.diensten?.prijs||0),0);
   const noshow=vandaag.filter(a=>a.status==='no-show').length;
 
   // Bezettingsgraad: afspraken / (medewerkers × werkuren × 4 slots per uur)
@@ -553,7 +553,8 @@ async function loadData(){
 }
 
 async function laadInzichten(d){
-  const cacheKey='kronr_ai_v2_'+SALON_ID+'_'+dk(new Date());
+  const cacheKey='kronr_ai_v3_'+SALON_ID+'_'+dk(new Date());
+  const fingerprint=JSON.stringify([d.vandaag.length,d.all.length,d.omzet,d.noshow,d.bezetting,d.klantenTotaal,d.klantenNieuw,d.meds.length,d.boekingen.length]);
   const toon=(lijst)=>{
     ['ins1','ins2','ins3'].forEach((id,i)=>{
       const el=document.getElementById(id);
@@ -578,7 +579,7 @@ async function laadInzichten(d){
   // Gecached vandaag? Toon meteen, geen nieuwe AI-call nodig
   try{
     const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');
-    if(cached?.insights?.length){ toon(cached.insights); return; }
+    if(cached?.insights?.length && cached.fingerprint===fingerprint){ toon(cached.insights); return; }
   }catch(e){}
 
   try{
@@ -602,7 +603,7 @@ async function laadInzichten(d){
     const data=await res.json();
     if(!data.insights?.length) throw new Error('Geen inzichten ontvangen');
     toon(data.insights);
-    localStorage.setItem(cacheKey, JSON.stringify({insights:data.insights, ts:Date.now()}));
+    localStorage.setItem(cacheKey, JSON.stringify({insights:data.insights, fingerprint, ts:Date.now()}));
   }catch(e){
     console.warn('AI-inzichten niet beschikbaar, terugval op basis-inzichten:', e);
     toon(regelGebaseerd());

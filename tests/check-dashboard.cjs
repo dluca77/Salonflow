@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('dashboard/index.html','utf8');
+const chain=result=>new Proxy({}, {get:(_,key)=>key==='then'?Promise.resolve(result).then.bind(Promise.resolve(result)):()=>chain(result)});
+const elements=new Map();const el=id=>{if(!elements.has(id))elements.set(id,{textContent:'',innerHTML:'',style:{}});return elements.get(id)};
+const now=new Date().toISOString();
+const ctx={Date,Math,Number,Set,SALON_ID:'s',dk:d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),metLocatie:q=>q,kronrTeamOverzicht:()=>chain({data:[]}),sb:{from:t=>chain(t==='afspraken'?{data:[{id:'cancel',status:'geannuleerd',datum_tijd:now,diensten:{prijs:999}},{id:'block',type:'bloktijd',datum_tijd:now,diensten:{prijs:999}},{id:'ok',status:'bevestigd',datum_tijd:now,diensten:{prijs:35.95}}]}:{data:[],count:0})},document:{getElementById:el}};
+vm.createContext(ctx);
+const start=source.indexOf('async function loadData(){'),end=source.indexOf('  // KPIs rij 2',start);
+vm.runInContext(source.slice(start,end)+'}',ctx);
+(async()=>{await ctx.loadData();assert.equal(el('kpi-apts').textContent,1);assert.equal(el('kpi-omzet').textContent,'€35,95');
+let calls=0;const store=new Map();Object.assign(ctx,{SALON:{naam:'Test'},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},console,kronrWorkerFetch:async()=>({ok:true,json:async()=>({insights:['Fresh '+(++calls)]})})});
+const a=source.indexOf('async function laadInzichten(d){'),b=source.indexOf('\n}',a)+2;vm.runInContext(source.slice(a,b),ctx);
+const d={vandaag:[{}],all:[{}],meds:[],omzet:35,noshow:0,bezetting:1,klantenTotaal:2,klantenNieuw:1,boekingen:[]};await ctx.laadInzichten(d);await ctx.laadInzichten(d);assert.equal(calls,1);await ctx.laadInzichten({...d,omzet:40});assert.equal(calls,2);console.log('PASS dashboard: cancelled/block exclusions, cents, cached insights invalidated on data change');})().catch(e=>{console.error(e);process.exit(1)});
