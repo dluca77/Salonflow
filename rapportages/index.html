@@ -396,7 +396,7 @@ async function loadData(){
 
   // Inzichten
   const insights=[];
-  if(omzet>0) insights.push(`Totale omzet deze periode: €${omzet.toFixed(0)}.`);
+  if(omzet>0) insights.push(`Totale omzet deze periode: €${omzet.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})}.`);
   else insights.push('Nog geen betalingen in deze periode. Gebruik de kassa om betalingen te registreren.');
   if(apts>0) insights.push(`${apts} afspraken in deze periode, gemiddelde kassabon €${gemBon}.`);
   if(noshow>0) insights.push(`${noshow} no-show${noshow>1?'s':''} (${noshowPct}%). Stuur herinneringen om dit te verlagen.`);
@@ -409,7 +409,7 @@ async function loadData(){
     <div class="kpi-row">
       <div class="kpi">
         <div class="kpi-label">Omzet</div>
-        <div class="kpi-val gold">€${omzet.toFixed(0)}</div>
+        <div class="kpi-val gold">€${omzet.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
         <div class="kpi-change">via kassa geregistreerd</div>
       </div>
       <div class="kpi">
@@ -439,7 +439,7 @@ async function loadData(){
         <div class="bars">
           ${weeks.map((v,i)=>`
             <div class="bar-wrap">
-              <div class="bar-val">${v?'€'+Math.round(v):'&nbsp;'}</div>
+              <div class="bar-val">${v?'€'+v.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2}):'&nbsp;'}</div>
               <div class="bar" style="height:${Math.round(v/maxW*100)}px;background:${i===3?'var(--gd)':'var(--bd2)'}"></div>
               <div class="bar-lbl">${bucketLabels[i]}</div>
             </div>`).join('')}
@@ -457,7 +457,7 @@ async function loadData(){
             <div class="tc-sub">${m.apts} afspraken · ${escapeHtml(m.rol||'')}</div>
           </div>
           <div>
-            <div class="tc-val">€${m.omzet}</div>
+            <div class="tc-val">€${m.omzet.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
             <div class="tc-meta">boekingswaarde*</div>
           </div>
         </div>`).join(''):`<div style="padding:24px;text-align:center;font-size:14.5px;font-weight:500;color:var(--mu2);">Nog geen medewerkers</div>`}
@@ -473,7 +473,7 @@ async function loadData(){
             <div class="tc-sub">${d.count}× geboekt</div>
           </div>
           <div>
-            <div class="tc-val">€${d.omzet}</div>
+            <div class="tc-val">€${d.omzet.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
             <div class="tc-meta">boekingswaarde*</div>
           </div>
         </div>`).join(''):`<div style="padding:24px;text-align:center;font-size:14.5px;font-weight:500;color:var(--mu2);">Nog geen afspraken met diensten</div>`}

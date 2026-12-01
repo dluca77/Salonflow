@@ -398,7 +398,8 @@ body.embed .layout{grid-template-columns:1fr;max-width:none;}
 <script>
 const SB_URL='https://pscybcirexnltqvziixt.supabase.co';
 const SB_KEY='sb_publishable_9cyuoATNMTImTp207rTHaA_sXGi5fm6';
-const sb=window.supabase.createClient(SB_URL,SB_KEY);
+// The public booking flow must not inherit an owner's or employee's session.
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'kronr-public-booking',persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 
 const params=new URLSearchParams(location.search);
 let SALON_ID=params.get('salon');
@@ -670,6 +671,11 @@ async function init(){
     sb.from('salons').select('naam,type_bedrijf,telefoon,adres,stad,stripe_connect_status,stempelkaart_actief,openingstijden').eq('id',SALON_ID).single(),
     sb.from('locaties').select('*').eq('salon_id',SALON_ID).eq('actief',true).order('naam')
   ]);
+  if(sRes.error || !sRes.data || locRes.error){
+    document.getElementById('brand-name').textContent='Boeken niet beschikbaar';
+    document.getElementById('dienst-grid').textContent='De salongegevens konden niet worden geladen. Herlaad de pagina of neem contact op met de salon.';
+    return;
+  }
 
   const locaties=locRes.data||[];
   if(locaties.length>1){
@@ -682,8 +688,6 @@ async function init(){
   // 0 locaties (salon nog niet gemigreerd, of net aangemaakt): geen
   // filter toepassen — gewoon alle diensten/medewerkers van de salon
   // tonen, zoals vóór deze feature.
-
-  await laadDienstenEnMedewerkers();
 
   // Salon info
   const salon=sRes.data;
@@ -702,6 +706,9 @@ async function init(){
       ${salon.telefoon?`<div class="salon-info-item"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>${escapeHtml(salon.telefoon)}</div>`:''}
     `;
   }
+
+  // Catalogue labels depend on the salon's payment settings above.
+  await laadDienstenEnMedewerkers();
 
   // Diensten
   async function laadDienstenEnMedewerkers(){

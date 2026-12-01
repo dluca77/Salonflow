@@ -443,7 +443,7 @@ async function loadData(){
 
   // KPIs rij 1
   document.getElementById('kpi-apts').textContent=vandaag.length;
-  document.getElementById('kpi-omzet').textContent='€'+omzet;
+  document.getElementById('kpi-omzet').textContent='€'+omzet.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
   document.getElementById('kpi-noshow').textContent=noshow;
   document.getElementById('kpi-bezetting').textContent=bezetting+'%';
 
@@ -457,7 +457,7 @@ async function loadData(){
   const betaaldeAfspraakIds=new Set((betR.data||[]).map(b=>b.afspraak_id));
   const openstaandeAfspraken=vandaag.filter(a=>a.status==='afgerond' && !betaaldeAfspraakIds.has(a.id));
   const openBedrag=openstaandeAfspraken.reduce((s,a)=>s+(a.diensten?.prijs||0),0);
-  document.getElementById('kpi-facturen').textContent='€'+openBedrag.toFixed(0);
+  document.getElementById('kpi-facturen').textContent='€'+openBedrag.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
 
   // Online boekingen
   const boekingen=boeR.data||[];

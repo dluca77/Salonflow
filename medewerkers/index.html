@@ -427,7 +427,7 @@ function render(){
         </div>
       </div>
       <div class="mc-stats">
-        <div class="mcs"><div class="mcs-val">€${c.omzet}</div><div class="mcs-lbl">Omzet</div></div>
+        <div class="mcs"><div class="mcs-val">€${c.omzet.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="mcs-lbl">Omzet</div></div>
         <div class="mcs"><div class="mcs-val">${c.afspraken}</div><div class="mcs-lbl">Afspraken</div></div>
       </div>
     </div>`;
@@ -450,7 +450,7 @@ function toonDetail(id){
   document.getElementById('d-av').textContent=getInit(m.naam);
   document.getElementById('d-naam').textContent=m.naam;
   document.getElementById('d-rol').textContent=m.rol;
-  document.getElementById('d-omzet').textContent='€'+c.omzet;
+  document.getElementById('d-omzet').textContent='€'+c.omzet.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
   document.getElementById('d-apts').textContent=c.afspraken;
   document.getElementById('d-actief').textContent=m.actief!==false?'Actief':'Inactief';
   document.getElementById('d-email').textContent=m.email||'—';
