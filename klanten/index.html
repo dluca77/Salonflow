@@ -170,7 +170,7 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
 @media(max-width:768px){
   .sidebar{display:none;}.main{margin-left:0;}
   .hbg{display:flex;}.tb-logo{display:block;}.tb-title{display:none;}
-  
+
   .topbar{padding:0 14px;}
   .search-wrap{padding:10px 14px;}
   .filters{padding:8px 14px;}
@@ -331,7 +331,7 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
       <div style="font-size:13.5px;font-weight:500;color:var(--mu);margin-bottom:6px;">Stempelkaart</div>
       <div id="d-stempel-voortgang" style="font-size:14px;font-weight:600;margin-bottom:4px;">—</div>
       <div id="d-stempel-vol-melding" style="display:none;margin-top:8px;padding:10px 12px;background:var(--gd);border-radius:10px;color:var(--iv);">
-        <div style="font-size:12px;">🎉 Heeft <span id="d-stempel-beloning-tekst"></span> tegoed</div>
+        <div style="font-size:12px;"> Heeft <span id="d-stempel-beloning-tekst"></span> tegoed</div>
         <div style="font-family:monospace;font-size:18px;font-weight:700;letter-spacing:2px;margin-top:4px;" id="d-stempel-code"></div>
         <button class="btn-sec" style="background:var(--iv);color:var(--gd2);margin-top:8px;width:100%;" onclick="wisselStempelInVoorKlant()">Inwisselen (klant heeft 't gehad)</button>
       </div>
@@ -339,7 +339,7 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
 
     <div class="btns-row">
       <button class="btn-sec" id="btn-bewerk-klant" onclick="editK()">Bewerken</button>
-      <button class="btn-prim" onclick="window.location.href='/agenda/'">Afspraak plannen →</button>
+      <button class="btn-prim" onclick="window.location.href='/agenda/'">Afspraak plannen</button>
     </div>
     <button id="btn-blokkeer" class="btn-blokkeer" onclick="toggleBlokkade()">Blokkeer deze klant</button>
   </div>

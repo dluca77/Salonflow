@@ -94,7 +94,7 @@ async function toonWebsiteUpsellNudge() {
   kaart.style.cssText = 'grid-column:1/-1;background:var(--wh);border:1px solid var(--bd);border-radius:12px;padding:18px 22px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;';
   kaart.innerHTML = `
     <div style="display:flex;align-items:center;gap:14px;min-width:0;">
-      <div style="font-size:22px;flex-shrink:0;">✨</div>
+
       <div style="min-width:0;">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
           <span style="font-size:13.5px;font-weight:600;color:var(--ink);">Heb je nog geen eigen website?</span>
@@ -104,7 +104,7 @@ async function toonWebsiteUpsellNudge() {
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:14px;flex-shrink:0;">
-      <a href="/instellingen/#abonnement" onclick="localStorage.setItem('${onboardingStorageKey('website_upsell_verborgen')}','1')" style="padding:9px 16px;background:var(--ink);color:#fff;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;">Bekijk Business →</a>
+      <a href="/instellingen/#abonnement" onclick="localStorage.setItem('${onboardingStorageKey('website_upsell_verborgen')}','1')" style="padding:9px 16px;background:var(--ink);color:#fff;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;">Bekijk Business</a>
       <button onclick="verbergWebsiteUpsellNudge()" style="background:none;border:none;color:var(--mu);cursor:pointer;font-size:12px;white-space:nowrap;">Niet nu</button>
     </div>`;
 

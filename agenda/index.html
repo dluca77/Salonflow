@@ -366,7 +366,7 @@ html,body{height:100%;font-family:'Inter',sans-serif;background:var(--iv);color:
       <a id="p-whatsapp-btn" href="#" target="_blank" class="pop-ai-btn" style="display:none;text-decoration:none;" title="WhatsApp deze klant">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.83 14.01c-.24.68-1.4 1.3-1.93 1.34-.51.05-1.02.24-3.43-.76-2.9-1.21-4.75-4.16-4.9-4.35-.14-.19-1.17-1.56-1.17-2.97 0-1.41.73-2.1.99-2.39.26-.29.56-.36.75-.36l.53.01c.17.01.4-.06.62.48.24.58.81 2 .88 2.14.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.36-.23.6-.14.24.09 1.53.72 1.79.85.26.13.44.19.5.3.06.11.06.62-.18 1.3z"/></svg>
       </a>
-      <button class="pop-ai-btn" id="p-ai-btn" onclick="toonKlantBriefing()" title="AI-briefing">✨</button>
+      <button class="pop-ai-btn" id="p-ai-btn" onclick="toonKlantBriefing()" title="AI-briefing" aria-label="Klantbriefing">AI</button>
       <button class="pop-x" onclick="closePop()">×</button>
     </div>
     <div id="p-ai-briefing" class="pop-ai-briefing" style="display:none;"></div>
@@ -649,7 +649,7 @@ function renderGrid(){
     const isToday=d.getTime()===today.getTime();
     const cnt=getApts(d).filter(a=>a.status!=='geannuleerd').length;
     const heeftWachtlijst=heeftWachtlijstOpDag(d);
-    return`<div class="chd${isToday?' today':''}" onclick="clickDay('${dk(d)}')"><div class="dn">${DN[d.getDay()]}</div><div class="dd">${d.getDate()}</div><div class="dc">${cnt?cnt+'×':''}${heeftWachtlijst?' <span title="Iemand op de wachtlijst voor deze dag" style="color:var(--gd,#8c6d3f);">🕐</span>':''}</div></div>`;
+    return`<div class="chd${isToday?' today':''}" onclick="clickDay('${dk(d)}')"><div class="dn">${DN[d.getDay()]}</div><div class="dd">${d.getDate()}</div><div class="dc">${cnt?cnt+'×':''}${heeftWachtlijst?' <span title="Iemand op de wachtlijst voor deze dag" style="color:var(--gd,#8c6d3f);">Wachtlijst</span>':''}</div></div>`;
   }).join('');
 
   // Tijdkolom
@@ -1139,10 +1139,10 @@ async function toonKlantBriefing(){
 
   try{
     const cached=localStorage.getItem(cacheKey);
-    if(cached){ briefEl.textContent='✨ '+cached; return; }
+    if(cached){ briefEl.textContent=cached; return; }
   }catch(e){}
 
-  briefEl.textContent='✨ Laden...';
+  briefEl.textContent='Laden...';
 
   try{
     // Laatste afspraken van deze klant ophalen (matching op naam, net als klanten)
@@ -1172,7 +1172,7 @@ async function toonKlantBriefing(){
     const data=await res.json();
     if(!data.briefing) throw new Error(data.error||'Geen briefing ontvangen');
 
-    briefEl.textContent='✨ '+data.briefing;
+    briefEl.textContent=data.briefing;
     try{ localStorage.setItem(cacheKey,data.briefing); }catch(e){}
   }catch(e){
     briefEl.textContent='Kon geen AI-briefing ophalen.';
@@ -1209,8 +1209,8 @@ async function openWachtlijstOverzicht(){
     <div style="padding:10px 14px;background:var(--iv,#faf8f4);border:1px solid var(--bd,#e2d9ce);border-radius:8px;font-size:12px;">
       <div style="font-weight:600;">${escapeHtml(item.klant_naam)}</div>
       <div style="color:var(--mu);margin-top:2px;">${item.diensten?.naam||'Onbekende dienst'} · ${escapeHtml(item.klant_email)}</div>
-      <div style="color:var(--ink);margin-top:4px;font-weight:500;">📅 ${datumTekst}</div>
-      ${item.voorgestelde_datum_tijd?`<div style="color:var(--gd,#8c6d3f);margin-top:4px;">✨ Plek aangeboden, wacht op reactie</div>`:''}
+      <div style="color:var(--ink);margin-top:4px;font-weight:500;"> ${datumTekst}</div>
+      ${item.voorgestelde_datum_tijd?`<div style="color:var(--gd,#8c6d3f);margin-top:4px;">Plek aangeboden, wacht op reactie</div>`:''}
       <div style="display:flex;gap:8px;margin-top:8px;">
         <button class="mo-btn-sec" style="flex:1;padding:6px 10px;font-size:11px;" onclick='wijsWachtlijstToe(${JSON.stringify(item).replace(/'/g,"&#39;")})'>Toewijzen</button>
         <button class="mo-btn-sec" style="flex:1;padding:6px 10px;font-size:11px;color:#c0392b;border-color:#c0392b;" onclick="verwijderWachtlijstItem('${item.id}')">Verwijderen</button>
@@ -1516,7 +1516,7 @@ function toggleFD(){
       medItems.map(m=>`<div class="fd-item${filterMed===m.id?' sel':''}" onclick="setFilter('${m.id}','${m.naam}',event)">
         <div class="fd-dot" style="background:${m.id?'var(--gd)':'var(--mu2)'}"></div>${m.naam}
       </div>`).join('');
-    if(!MEDS.length) fd.innerHTML+='<div style="padding:6px 12px 10px;font-size:11px;color:var(--mu2);"><a href="/medewerkers/" style="color:var(--gd);">Medewerkers toevoegen →</a></div>';
+    if(!MEDS.length) fd.innerHTML+='<div style="padding:6px 12px 10px;font-size:11px;color:var(--mu2);"><a href="/medewerkers/" style="color:var(--gd);">Medewerkers toevoegen</a></div>';
   }
   fd.classList.toggle('on');
 }
@@ -1547,7 +1547,7 @@ function setView(v){
   // view tabs zijn in filter dropdown
   const map={day:'vt-d',werkweek:'vt-ww',week:'vt-w',month:'vt-m',medewerker:'vt-med'};
   const vlabels={day:'Dag',werkweek:'Werkweek',week:'Week',month:'Maand',medewerker:'Team'};
-  
+
 
   // Reset cal-inner voor maand vs time views
   if(v!=='month'){

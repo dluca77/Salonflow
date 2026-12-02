@@ -305,7 +305,7 @@ body{font-family:'Inter',sans-serif;background:var(--content-bg);overflow:hidden
     <div class="rt-toolbar">
       <button type="button" onclick="document.execCommand('bold')"><b>B</b></button>
       <button type="button" onclick="document.execCommand('italic')"><i>I</i></button>
-      <button type="button" onclick="voegLinkToe('nb-inhoud')">🔗</button>
+      <button type="button" onclick="voegLinkToe('nb-inhoud')">Link</button>
     </div>
     <div class="rt-editor" id="nb-inhoud" contenteditable="true" data-placeholder="Typ je bericht..."></div>
 
@@ -777,7 +777,7 @@ async function toonBericht(id){
       <div class="rt-toolbar">
         <button type="button" onclick="document.execCommand('bold')"><b>B</b></button>
         <button type="button" onclick="document.execCommand('italic')"><i>I</i></button>
-        <button type="button" onclick="voegLinkToe('reply-tekst')">🔗</button>
+        <button type="button" onclick="voegLinkToe('reply-tekst')">Link</button>
       </div>
       <div class="rt-editor" id="reply-tekst" contenteditable="true" data-placeholder="Typ je antwoord..."></div>
       <button class="btn-dark" id="btn-reply" onclick="verstuurAntwoord()" style="margin-top:10px;">Beantwoorden</button>

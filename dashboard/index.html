@@ -165,7 +165,7 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
 @media(max-width:768px){
   .sidebar{display:none;}.main{margin-left:0;}
   .hbg{display:flex;}.tb-title{font-size:15px;}
-  
+
   .content{padding:14px 14px;}
   .pc-grid{grid-template-columns:1fr;gap:14px;}
   .trial-banner{padding:16px;}
@@ -312,7 +312,7 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
       <div class="card">
         <div class="card-head">
           <div class="card-title">Agenda vandaag</div>
-          <a href="/agenda/" class="card-link">Bekijk alles →</a>
+          <a href="/agenda/" class="card-link">Bekijk alles</a>
         </div>
         <div id="agenda-today"></div>
       </div>
@@ -321,7 +321,7 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
       <div class="card" id="card-boekingen">
         <div class="card-head">
           <div class="card-title">Openstaande online boekingen</div>
-          <a href="/agenda/" class="card-link">Bekijk agenda →</a>
+          <a href="/agenda/" class="card-link">Bekijk agenda</a>
         </div>
         <div id="boekingen-list"></div>
       </div>
@@ -368,7 +368,7 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
     <div style="grid-column:1/-1;padding:20px 0 24px;border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;">
       <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--ink);">Kronr<span style="color:var(--gd)">.</span></div>
       <div style="font-size:11px;color:var(--mu2);">© 2026 · Gemaakt in Nederland</div>
-      <a href="/boeken/" style="font-size:11px;color:var(--gd);text-decoration:none;">Online boeken →</a>
+      <a href="/boeken/" style="font-size:11px;color:var(--gd);text-decoration:none;">Online boeken</a>
     </div>
 
   </div>
@@ -406,7 +406,7 @@ function toonTrialBanner(){
 
   if(dagenOver>0){
     banner.className='trial-banner soft';
-    txt.innerHTML=`🎉 Je proefperiode: nog ${dagenOver} dag${dagenOver!==1?'en':''} gratis. Bekijk de pakketten en kies wat bij je salon past.`;
+    txt.innerHTML=` Je proefperiode: nog ${dagenOver} dag${dagenOver!==1?'en':''} gratis. Bekijk de pakketten en kies wat bij je salon past.`;
   } else {
     banner.className='trial-banner urgent';
     txt.innerHTML=`⚠️ Je proefperiode is verlopen. Kies een pakket om Kronr te blijven gebruiken.`;
@@ -489,7 +489,7 @@ async function loadData(){
   // Agenda vandaag
   const agEl=document.getElementById('agenda-today');
   if(!vandaag.length){
-    agEl.innerHTML=`<div class="empty"><div class="empty-txt">Geen afspraken vandaag</div><div class="empty-sub"><a href="/agenda/" style="color:var(--gd);text-decoration:none;font-size:12px;">Afspraak inplannen →</a></div></div>`;
+    agEl.innerHTML=`<div class="empty"><div class="empty-txt">Geen afspraken vandaag</div><div class="empty-sub"><a href="/agenda/" style="color:var(--gd);text-decoration:none;font-size:12px;">Afspraak inplannen</a></div></div>`;
   } else {
     agEl.innerHTML=vandaag.slice(0,8).map(a=>{
       const dt=new Date(a.datum_tijd);
@@ -499,13 +499,13 @@ async function loadData(){
         <div class="apt-info"><div class="apt-naam">${escapeHtml(a.klant_naam)||'Onbekend'}</div><div class="apt-svc">${escapeHtml(a.diensten?.naam)||''}${a.medewerkers?.naam?' · '+escapeHtml(a.medewerkers.naam):''}</div></div>
         <div class="apt-dur">${a.duur_min||45}min</div>
       </div>`;
-    }).join('')+(vandaag.length>8?`<div style="padding:10px 18px;font-size:11px;color:var(--mu2);border-top:1px solid var(--bd)"><a href="/agenda/" style="color:var(--gd);text-decoration:none;">+${vandaag.length-8} meer →</a></div>`:'');
+    }).join('')+(vandaag.length>8?`<div style="padding:10px 18px;font-size:11px;color:var(--mu2);border-top:1px solid var(--bd)"><a href="/agenda/" style="color:var(--gd);text-decoration:none;">+${vandaag.length-8} meer</a></div>`:'');
   }
 
   // Team
   const teamEl=document.getElementById('team-today');
   if(!meds.length){
-    teamEl.innerHTML=`<div class="empty"><div class="empty-txt">Geen medewerkers</div><div class="empty-sub"><a href="/medewerkers/" style="color:var(--gd);text-decoration:none;font-size:12px;">Toevoegen →</a></div></div>`;
+    teamEl.innerHTML=`<div class="empty"><div class="empty-txt">Geen medewerkers</div><div class="empty-sub"><a href="/medewerkers/" style="color:var(--gd);text-decoration:none;font-size:12px;">Toevoegen</a></div></div>`;
   } else {
     teamEl.innerHTML=meds.map(m=>{
       const ini=m.naam.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
@@ -527,7 +527,7 @@ async function loadData(){
     const banner=document.getElementById('lage-voorraad-dash-banner');
     if(lageVoorraad && lageVoorraad.length){
       banner.style.display='block';
-      banner.innerHTML='⚠ Lage voorraad: '+lageVoorraad.map(p=>escapeHtml(p.naam)+' ('+p.voorraad_aantal+')').join(', ')+' — <a href="/producten/" style="color:var(--red);">bekijk producten →</a>';
+      banner.innerHTML='⚠ Lage voorraad: '+lageVoorraad.map(p=>escapeHtml(p.naam)+' ('+p.voorraad_aantal+')').join(', ')+' — <a href="/producten/" style="color:var(--red);">bekijk producten</a>';
     }
   });
 
@@ -545,7 +545,7 @@ async function loadData(){
       stukjes.push(escapeHtml(les.diensten?.naam||'Les')+' '+tijd+' ('+(count||0)+'/'+les.capaciteit+')');
     }
     banner.style.display='block';
-    banner.innerHTML='📋 Groepslessen vandaag: '+stukjes.join(', ')+' — <a href="/lessen/" style="color:var(--gd2);">beheer lessen →</a>';
+    banner.innerHTML=' Groepslessen vandaag: '+stukjes.join(', ')+' — <a href="/lessen/" style="color:var(--gd2);">beheer lessen</a>';
   })();
 
   setGreeting();

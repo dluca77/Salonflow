@@ -177,7 +177,7 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
   .hbg{display:flex;}
   .tb-logo{display:block;}
   .tb-title{display:none;}
-  
+
   .topbar{padding:0 14px;}
   .kassa-body{grid-template-columns:1fr;overflow-y:auto;-webkit-overflow-scrolling:touch;}
   .diensten-panel{overflow:visible;}
@@ -271,7 +271,7 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
         <div class="ext" onclick="add('Fooi',5,'fooi')">Fooi<strong>€5</strong></div>
         <div class="ext" onclick="add('Fooi',10,'fooi')">Fooi<strong>€10</strong></div>
       </div>
-      <div class="ext" style="margin-top:6px;" onclick="openM('m-cb-verkopen')">🎁 Cadeaubon verkopen</div>
+      <div class="ext" style="margin-top:6px;" onclick="openM('m-cb-verkopen')"> Cadeaubon verkopen</div>
     </div>
 
     <!-- Bon panel -->
@@ -401,7 +401,7 @@ async function loadData(){
 
   const prodGrid=document.getElementById('prod-grid');
   if(!allProducten.length){
-    prodGrid.innerHTML=`<div class="svc-loading" style="grid-column:1/-1">Nog geen producten.<br><a href="/producten/" style="color:var(--gd);text-decoration:none;font-size:13.5px;font-weight:500;">Producten toevoegen →</a></div>`;
+    prodGrid.innerHTML=`<div class="svc-loading" style="grid-column:1/-1">Nog geen producten.<br><a href="/producten/" style="color:var(--gd);text-decoration:none;font-size:13.5px;font-weight:500;">Producten toevoegen</a></div>`;
   } else {
     prodGrid.innerHTML=allProducten.map(p=>{
       const opRaak=p.voorraad_aantal<=0;
@@ -423,7 +423,7 @@ async function loadData(){
 
   const grid=document.getElementById('svc-grid');
   if(!allDiensten.length){
-    grid.innerHTML=`<div class="svc-loading">Nog geen diensten.<br><a href="/diensten/" style="color:var(--gd);text-decoration:none;font-size:13.5px;font-weight:500;">Diensten toevoegen →</a></div>`;
+    grid.innerHTML=`<div class="svc-loading">Nog geen diensten.<br><a href="/diensten/" style="color:var(--gd);text-decoration:none;font-size:13.5px;font-weight:500;">Diensten toevoegen</a></div>`;
   } else {
     grid.innerHTML=allDiensten.map(d=>`
       <div class="svc" onclick="add('${jsAttr(d.naam)}',${d.prijs},'dienst',${d.prijs_incl_btw!==false},'${d.id}')">

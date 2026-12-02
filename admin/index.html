@@ -187,14 +187,14 @@ tr.salon-rij:hover{background:var(--card-bd2);}
   </div>
 
   <div class="kaart">
-    <div class="kaart-titel">📣 Marketing — wie nu benaderen</div>
+    <div class="kaart-titel"> Marketing — wie nu benaderen</div>
     <div class="kaart-sub">Slimme groepen op basis van salon-gedrag, met een kant-en-klaar voorstel om te versturen.</div>
     <div class="marketing-grid" id="marketing-kaarten"></div>
   </div>
 
   <div class="kaart">
     <div class="interesse-header">
-      <div class="kaart-titel" style="margin-bottom:0;">🔵 Interesse-inschrijvingen (pre-launch)</div>
+      <div class="kaart-titel" style="margin-bottom:0;"> Interesse-inschrijvingen (pre-launch)</div>
       <button class="exporteer-link" onclick="exporteerInteresse()">Exporteer ↓</button>
     </div>
     <div class="kaart-sub" id="interesse-sub">Bezoekers die zich hebben ingeschreven voor een seintje zodra Kronr live gaat.</div>
@@ -242,7 +242,7 @@ tr.salon-rij:hover{background:var(--card-bd2);}
 
 <div id="detail-overlay" onclick="if(event.target===this)sluitDetail()">
   <div id="detail-paneel">
-    <button class="detail-sluit" onclick="sluitDetail()">← Sluiten</button>
+    <button class="detail-sluit" onclick="sluitDetail()">Sluiten</button>
     <div id="detail-inhoud">Laden...</div>
   </div>
 </div>
@@ -494,13 +494,13 @@ function renderMarketing(){
       inhoud:'Hoi {naam},\n\nJe gratis proefperiode bij Kronr loopt over een paar dagen af. Vond je het prettig werken? Kies een pakket dat bij je salon past en blijf gewoon door boeken, zonder gedoe.\n\nHeb je vragen of twijfels? Antwoord gewoon op deze mail, dan denk ik met je mee.',
     },
     nieuw: {
-      titel:'Net aangemeld', icoon:'👋', salons:nieuwAangemeld, urgent:false,
+      titel:'Net aangemeld', icoon:'', salons:nieuwAangemeld, urgent:false,
       omschrijving:'Nieuwe salons — goed moment voor een welkomst-tip.',
       onderwerp:'Welkom bij Kronr — een paar tips om snel te starten',
       inhoud:'Hoi {naam},\n\nWelkom bij Kronr! Een paar dingen die veel salons in de eerste week instellen: je openingstijden, je diensten met prijzen, en de online boekingswidget op je eigen site.\n\nLoop je ergens tegenaan, antwoord gewoon op deze mail.',
     },
     upgrade: {
-      titel:'Klaar voor upgrade', icoon:'📈', salons:klaarVoorUpgrade, urgent:false,
+      titel:'Klaar voor upgrade', icoon:'', salons:klaarVoorUpgrade, urgent:false,
       omschrijving:'Al 2+ maanden op Starter — mogelijk toe aan meer.',
       onderwerp:'Groeit je salon? Misschien tijd voor een groter pakket',
       inhoud:'Hoi {naam},\n\nJe gebruikt Kronr nu al een tijdje op het Starter-pakket. Loop je tegen de grenzen aan, of ben je benieuwd wat een groter pakket je extra oplevert (zoals Kai, onze AI-assistent, of meerdere medewerkers)? Laat het weten, dan denk ik met je mee.',

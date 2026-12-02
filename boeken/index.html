@@ -252,7 +252,7 @@ body.embed .layout{grid-template-columns:1fr;max-width:none;}
         <div class="step-sub" style="margin-bottom:10px;">Nog iets erbij? (optioneel, wordt ter plekke afgerekend)</div>
         <div class="dienst-grid" id="extra-diensten-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));"></div>
       </div>
-      <button class="btn-next" id="btn1" onclick="vanStap1Volgende()" disabled>Volgende →</button>
+      <button class="btn-next" id="btn1" onclick="vanStap1Volgende()" disabled>Volgende</button>
     </div>
 
     <!-- Stap 2: Medewerker -->
@@ -262,8 +262,8 @@ body.embed .layout{grid-template-columns:1fr;max-width:none;}
       <div class="med-grid" id="med-grid">
         <div style="padding:24px;text-align:center;font-size:14.5px;font-weight:500;color:var(--mu2);">Laden...</div>
       </div>
-      <button class="btn-next" id="btn2" onclick="goStep(3)">Volgende →</button>
-      <button class="btn-back" onclick="goStep(1)">← Terug</button>
+      <button class="btn-next" id="btn2" onclick="goStep(3)">Volgende</button>
+      <button class="btn-back" onclick="goStep(1)">Terug</button>
     </div>
 
     <!-- Stap 3: Datum & tijd -->
@@ -277,7 +277,7 @@ body.embed .layout{grid-template-columns:1fr;max-width:none;}
       </div>
       <div class="cal-grid" id="cal-grid"></div>
       <div id="time-slots-wrap"></div>
-      <button class="btn-wachtlijst" id="btn-wachtlijst-open" onclick="toonWachtlijstForm()" style="display:none;">Geen geschikt tijdstip? Zet me op de wachtlijst →</button>
+      <button class="btn-wachtlijst" id="btn-wachtlijst-open" onclick="toonWachtlijstForm()" style="display:none;">Geen geschikt tijdstip? Zet me op de wachtlijst</button>
 
       <div id="wachtlijst-form" style="display:none;margin-top:16px;padding:16px;background:var(--iv);border:1px solid var(--bd);border-radius:10px;">
         <div style="font-size:13px;font-weight:600;margin-bottom:4px;">Zet me op de wachtlijst</div>
@@ -296,8 +296,8 @@ body.embed .layout{grid-template-columns:1fr;max-width:none;}
         <button class="btn-next" id="wl-btn" onclick="verstuurWachtlijst()" style="margin-top:6px;">Zet me op de wachtlijst</button>
       </div>
 
-      <button class="btn-next" id="btn3" onclick="goStep(4)" disabled>Volgende →</button>
-      <button class="btn-back" onclick="goStep(2)">← Terug</button>
+      <button class="btn-next" id="btn3" onclick="goStep(4)" disabled>Volgende</button>
+      <button class="btn-back" onclick="goStep(2)">Terug</button>
     </div>
 
     <!-- Stap 4: Gegevens -->
@@ -329,7 +329,7 @@ body.embed .layout{grid-template-columns:1fr;max-width:none;}
         <div id="referentie-foto-preview" style="display:none;margin-top:10px;"><img src="" alt="Referentiefoto" style="max-width:160px;max-height:160px;border-radius:8px;border:1px solid var(--bd);"></div>
       </div>
       <button class="btn-next" id="btn-confirm" onclick="bevestigen()">Afspraak bevestigen</button>
-      <button class="btn-back" onclick="goStep(state.gekozen_les_id?1:3)">← Terug</button>
+      <button class="btn-back" onclick="goStep(state.gekozen_les_id?1:3)">Terug</button>
     </div>
 
     <!-- Stap 5: Bevestiging -->
@@ -348,7 +348,7 @@ body.embed .layout{grid-template-columns:1fr;max-width:none;}
         <div class="cr" id="cf-traject-row" style="display:none;"><span class="cr-label">Traject</span><span class="cr-val" id="cf-traject"></span></div>
       </div>
       <p style="font-size:13px;color:var(--mu);line-height:1.7;font-weight:300;">Wil je de afspraak wijzigen of annuleren? Dat kan tot 24 uur van tevoren via de link in je bevestigingsmail.</p>
-      <a id="cf-stempel-link" href="#" style="display:none;font-size:12px;color:var(--gd);text-decoration:none;font-weight:600;">✦ Bekijk je stempelkaart →</a>
+      <a id="cf-stempel-link" href="#" style="display:none;font-size:12px;color:var(--gd);text-decoration:none;font-weight:600;">✦ Bekijk je stempelkaart</a>
       <button class="btn-next" id="btn-embed-close" style="display:none;margin-top:20px;" onclick="parent.postMessage('kronr:close','*')">Sluiten</button>
     </div>
   </div>
@@ -373,7 +373,7 @@ body.embed .layout{grid-template-columns:1fr;max-width:none;}
         <button id="abo-check-btn" onclick="checkAbonnementTegoed()" style="width:100%;padding:9px;background:var(--ink);color:#fff;border:none;border-radius:10px;font-size:11px;cursor:pointer;">Stuur verificatiecode</button>
         <button type="button" onclick="nieuweAbonnementCode()" style="border:0;background:none;text-decoration:underline;padding:8px 0;font:inherit;font-size:12px;cursor:pointer">Nieuwe code aanvragen</button>
         <div id="abo-check-err" style="display:none;color:var(--red);font-size:11px;margin-top:6px;"></div>
-        <a href="#" id="abo-nieuw-link" onclick="return openAboAanmelden(event)" style="display:block;text-align:center;margin-top:10px;font-size:11px;color:var(--gd2);">Nog geen abonnement? Bekijk prijzen →</a>
+        <a href="#" id="abo-nieuw-link" onclick="return openAboAanmelden(event)" style="display:block;text-align:center;margin-top:10px;font-size:11px;color:var(--gd2);">Nog geen abonnement? Bekijk prijzen</a>
       </div>
       <div id="abo-panel-gevonden" style="display:none;">
         <div style="font-size:12px;color:var(--gd2);font-weight:600;">✓ Je hebt nog <span id="abo-credits-tekst"></span> tegoed! Deze afspraak wordt gratis geboekt met je abonnement.</div>
@@ -386,7 +386,7 @@ body.embed .layout{grid-template-columns:1fr;max-width:none;}
         <input class="fi" id="abo-nieuw-email" type="email" placeholder="Je e-mailadres" style="width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;font-size:12px;margin-bottom:8px;">
         <button onclick="startAbonnement()" style="width:100%;padding:9px;background:var(--gd);color:#fff;border:none;border-radius:10px;font-size:11px;cursor:pointer;">Abonnement starten</button>
         <div id="abo-nieuw-err" style="display:none;color:var(--red);font-size:11px;margin-top:6px;"></div>
-        <a href="#" onclick="return terugNaarAboCheck(event)" style="display:block;text-align:center;margin-top:8px;font-size:11px;color:var(--mu);">← Terug</a>
+        <a href="#" onclick="return terugNaarAboCheck(event)" style="display:block;text-align:center;margin-top:8px;font-size:11px;color:var(--mu);">Terug</a>
       </div>
     </div>
     <div class="salon-info" id="salon-info"></div>
@@ -1502,7 +1502,7 @@ function pickTime(t){
 function prevMonth(){if(calMonth===0){calMonth=11;calYear--;}else calMonth--;renderCal();}
 function nextMonth(){if(calMonth===11){calMonth=0;calYear++;}else calMonth++;renderCal();}
 
-// ── BEVESTIGEN → SUPABASE ─────────────────────────────────────────────────────
+// ── BEVESTIGEN SUPABASE ─────────────────────────────────────────────────────
 function parseStateDatum(){
   // Hergebruikt dezelfde parse-logica als bevestigen(), voor consistentie
   const parts=state.datum.split(' ');
@@ -1742,7 +1742,7 @@ async function bevestigen(){
     return;
   }
 
-  // Datum → ISO
+  // Datum ISO
   const parts=state.datum.split(' ');
   const dag=parseInt(parts[0]);
   const maandIdx=MN.indexOf(parts[1]);
