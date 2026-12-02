@@ -157,3 +157,7 @@ html[data-app-loading="true"] .main{cursor:progress}
 
 /* Hidden permission controls must remain hidden despite component display rules. */
 [hidden]{display:none!important}
+
+/* Keep every navigation item reachable on short/landscape phone screens. */
+.sb-mob{overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.sb-mob>*{flex-shrink:0}
