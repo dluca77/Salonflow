@@ -307,6 +307,18 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
         </div>
       </div>
 
+      <div class="sub-sec" id="boekingslink">
+        <div class="sub-sec-title">Je boekingslink</div>
+        <div class="sub-sec-desc">Klanten kunnen rechtstreeks boeken via deze link. Zet hem op je website, in je Instagram-profiel of in een bericht. Een eigen website is niet nodig.</div>
+        <label class="fl" for="booking-link">Link voor klanten</label>
+        <input class="fi" id="booking-link" readonly type="url" />
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;">
+          <button type="button" class="btn-sec" onclick="kopieerBoekingslink()">Kopieer boekingslink</button>
+          <a class="btn-sec" id="booking-link-open" target="_blank" rel="noopener">Bekijk als klant</a>
+        </div>
+        <div id="booking-link-msg" role="status" style="font-size:13px;margin-top:10px;"></div>
+        <p style="font-size:13px;color:var(--mu);line-height:1.6;margin-top:12px;">Controleer eerst je diensten, behandelaars en openingstijden. Maak daarna zelf een boeking om te zien wat je klant ontvangt.</p>
+      </div>
       <div class="sub-sec">
         <div class="sub-sec-title">Boekingswidget</div>
         <div class="sub-sec-desc">Heb je al een eigen website? Plak deze code op de plek waar bezoekers moeten kunnen boeken — werkt op zo goed als elke websitebouwer (WordPress, Wix, Squarespace, of een eigen HTML-pagina).</div>
@@ -316,7 +328,7 @@ html,body{height:100%;background:var(--iv);color:var(--ink);font-family:'Inter',
         </div>
         <div id="widget-kopieer-msg" style="font-size:11px;color:var(--gd);margin-top:6px;display:none;">✓ Gekopieerd naar klembord</div>
 
-        <div style="margin-top:24px;">
+        <div id="openingstijden" style="margin-top:24px;scroll-margin-top:100px;">
           <div class="fl" style="margin-bottom:4px;">Openingstijden</div>
           <div style="font-size:11px;color:var(--mu);margin-bottom:12px;">Bepaalt welke tijden klanten kunnen kiezen bij het online boeken.</div>
           <div id="openingstijden-rijen" style="display:flex;flex-direction:column;"></div>
@@ -693,6 +705,9 @@ function showMsg(elId, tekst, type){
 }
 
 async function loadData(){
+  const bookingUrl = 'https://kronr.nl/boeken/?salon=' + encodeURIComponent(SALON_ID);
+  document.getElementById('booking-link').value = bookingUrl;
+  document.getElementById('booking-link-open').href = bookingUrl;
   document.getElementById('s-naam').value = SALON.naam || '';
   document.getElementById('s-type').value = SALON.type_bedrijf || 'Kapper';
   document.getElementById('s-email').value = SESSION_USER.email || '';
@@ -1208,6 +1223,18 @@ function tijdOpties(geselecteerd){
   return html;
 }
 
+async function kopieerBoekingslink(){
+  const veld = document.getElementById('booking-link');
+  const msg = document.getElementById('booking-link-msg');
+  try {
+    await navigator.clipboard.writeText(veld.value);
+    msg.textContent = 'Boekingslink gekopieerd. Je kunt hem nu delen.';
+  } catch(e) {
+    veld.focus(); veld.select();
+    msg.textContent = 'Kopieer de geselecteerde link om hem te delen.';
+  }
+}
+
 function renderOpeningstijden(){
   const opgeslagen = SALON.openingstijden || {};
   const container = document.getElementById('openingstijden-rijen');
@@ -1248,6 +1275,10 @@ async function slaOpeningstijdenOp(){
     };
   });
 
+  if (Object.values(openingstijden).some(d => !d.gesloten && (!d.open || !d.dicht || d.open >= d.dicht))) {
+    showMsg('msg-openingstijden','Kies voor elke open dag een sluitingstijd na de openingstijd.');
+    return;
+  }
   const {error} = await sb.from('salons').update({openingstijden}).eq('id',SALON_ID);
   if(error){
     showMsg('msg-openingstijden','Fout: '+error.message);
@@ -1476,6 +1507,10 @@ async function verwijderMFA(){
 if(typeof kronrInit==='function') kronrInit(loadData).then(()=>{
   const hash=location.hash.replace('#','');
   if(['profiel','account','beveiliging','locaties','abonnement'].includes(hash)) setTab(hash);
+  if(['boekingslink','openingstijden'].includes(hash)){
+    setTab('profiel');
+    document.getElementById(hash)?.scrollIntoView({block:'start'});
+  }
   verwerkStripeConnectReturn();
   verwerkMoneybirdReturn();
 });

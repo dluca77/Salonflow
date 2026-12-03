@@ -10,25 +10,30 @@ function onboardingStorageKey(naam) { return 'kronr_onboarding_' + naam + '_' + 
 
 // ── Checklist: status ophalen ──
 async function haalOnboardingStatus() {
-  const [dienstenRes, klantenRes, afsprakenRes] = await Promise.all([
-    sb.from('diensten').select('id', { count: 'exact', head: true }).eq('salon_id', SALON_ID),
-    sb.from('klanten').select('id', { count: 'exact', head: true }).eq('salon_id', SALON_ID),
-    sb.from('afspraken').select('id', { count: 'exact', head: true }).eq('salon_id', SALON_ID),
+  const [dienstenRes, medewerkersRes, afsprakenRes, betalingenRes] = await Promise.all([
+    sb.from('diensten').select('id', { count: 'exact', head: true }).eq('salon_id', SALON_ID).eq('actief', true),
+    sb.from('medewerkers').select('id', { count: 'exact', head: true }).eq('salon_id', SALON_ID).eq('actief', true),
+    sb.from('afspraken').select('id', { count: 'exact', head: true }).eq('salon_id', SALON_ID).neq('status', 'geannuleerd'),
+    sb.from('betalingen').select('id', { count: 'exact', head: true }).eq('salon_id', SALON_ID),
   ]);
-
+  if ([dienstenRes, medewerkersRes, afsprakenRes, betalingenRes].some(r => r.error)) {
+    throw new Error('Je voortgang kon niet worden opgehaald.');
+  }
   return {
-    profiel: !!(SALON.logo_url || SALON.adres),
-    dienst: (dienstenRes.count || 0) > 0,
-    klant: (klantenRes.count || 0) > 0,
-    afspraak: (afsprakenRes.count || 0) > 0,
+    dienst: dienstenRes.count > 0,
+    team: medewerkersRes.count > 0,
+    tijden: Object.values(SALON.openingstijden || {}).some(d => !d.gesloten && d.open && d.dicht && d.open < d.dicht),
+    afspraak: afsprakenRes.count > 0,
+    betaling: betalingenRes.count > 0,
   };
 }
 
 const ONBOARDING_STAPPEN = [
-  { key: 'profiel', label: 'Vul je salonprofiel aan', sub: 'Logo en adres, zodat klanten je herkennen', href: '/instellingen/' },
-  { key: 'dienst', label: 'Voeg je eerste dienst toe', sub: 'Wat bied je aan, en voor welke prijs?', href: '/diensten/' },
-  { key: 'klant', label: 'Voeg je eerste klant toe', sub: 'Of wacht tot je eerste online boeking binnenkomt', href: '/klanten/' },
-  { key: 'afspraak', label: 'Plan je eerste afspraak in', sub: 'Zelf inplannen, of via je boekingslink laten binnenkomen', href: '/agenda/' },
+  { key: 'dienst', label: 'Voeg je eerste dienst toe', sub: 'Stel de prijs en behandeltijd in.', href: '/diensten/' },
+  { key: 'team', label: 'Voeg jezelf toe aan je team', sub: 'Werk je alleen? Voeg ook dan jezelf toe als behandelaar.', href: '/medewerkers/' },
+  { key: 'tijden', label: 'Stel je openingstijden in', sub: 'Controleer op welke dagen en tijden klanten mogen boeken.', href: '/instellingen/#openingstijden' },
+  { key: 'afspraak', label: 'Test je eerste online boeking', sub: 'Open je boekingslink als klant. Controleer daarna de afspraak in je agenda.', href: '/instellingen/#boekingslink' },
+  { key: 'betaling', label: 'Reken je eerste afspraak af', sub: 'Open de afspraak in de agenda en kies Afrekenen. Controleer de bon en betaalwijze.', href: '/agenda/' },
 ];
 
 // ── Checklist: widget renderen ──
@@ -45,7 +50,7 @@ async function toonOnboardingChecklist() {
   kaart.style.cssText = 'grid-column:1/-1;background:var(--wh);border:1px solid var(--bd);border-radius:12px;padding:20px 22px;margin-bottom:16px;';
   kaart.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-      <div style="font-size:13.5px;font-weight:600;color:var(--ink);">Zet je salon in ${ONBOARDING_STAPPEN.length} stappen klaar (${voltooid}/${ONBOARDING_STAPPEN.length})</div>
+      <div style="font-size:16px;font-weight:600;color:var(--ink);">Zet je salon in ${ONBOARDING_STAPPEN.length} stappen klaar (${voltooid}/${ONBOARDING_STAPPEN.length})</div>
       <button onclick="verbergOnboardingChecklist()" style="background:none;border:none;color:var(--mu);cursor:pointer;font-size:12px;">Verbergen</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;">
@@ -55,8 +60,8 @@ async function toonOnboardingChecklist() {
             ${status[s.key] ? '<svg width="11" height="11" fill="none" stroke="#fff" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
           </div>
           <div>
-            <div style="font-size:13px;font-weight:500;color:${status[s.key] ? 'var(--mu)' : 'var(--ink)'};${status[s.key] ? 'text-decoration:line-through;' : ''}">${s.label}</div>
-            <div style="font-size:11.5px;color:var(--mu);">${s.sub}</div>
+            <div style="font-size:14px;font-weight:500;color:${status[s.key] ? 'var(--mu)' : 'var(--ink)'};${status[s.key] ? 'text-decoration:line-through;' : ''}">${s.label}</div>
+            <div style="font-size:13px;line-height:1.5;color:var(--mu);">${s.sub}</div>
           </div>
         </a>
       `).join('')}
@@ -66,7 +71,7 @@ async function toonOnboardingChecklist() {
   const trialBanner = document.getElementById('trial-banner');
   if (content) {
     if (trialBanner && trialBanner.style.display !== 'none') {
-      trialBanner.insertAdjacentElement('afterend', kaart);
+      trialBanner.insertAdjacentElement('beforebegin', kaart);
     } else {
       const greeting=content.querySelector('.greeting');
       if(greeting)greeting.insertAdjacentElement('afterend',kaart);
@@ -261,7 +266,7 @@ function stopRondleiding() {
 
 // ── Alles samen opstarten ──
 async function initOnboarding() {
-  await toonOnboardingChecklist();
-  await toonWebsiteUpsellNudge();
+  try { await toonOnboardingChecklist(); } catch (e) { console.warn(e.message); }
+  // Laat nieuwe salons eerst hun werkdag inrichten; geen website-upsell bij de start.
   toonKaiBegroeting();
 }
